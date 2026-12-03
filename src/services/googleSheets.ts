@@ -18,7 +18,11 @@ export interface SheetOrderPayload {
   createdAt: string;
 }
 
-const WEBHOOK_URL = import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL?.trim() ?? '';
+const DEFAULT_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbzABXOM_88wJHUaBW0VzirzdUSn5VXHqLEwmV-Kth4_phQfvDItEtalchz9wLmO0GSO/exec';
+
+const WEBHOOK_URL =
+  import.meta.env.VITE_GOOGLE_SHEETS_WEBHOOK_URL?.trim() || DEFAULT_WEBHOOK_URL;
 
 export async function sendOrderToGoogleSheet(
   action: 'new_order' | 'add_upsell',
